@@ -9,20 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: { extend: { fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
-        colors: { slateInd:'#1a1d20', slateDeep:'#101214', indOrange:'#ff5e14', copper:'#c98a5e' } } },
-    };
+    tailwind.config = { darkMode:'class', theme:{ extend:{ fontFamily:{ sans:['Inter','system-ui','sans-serif'] },
+      colors:{ slateInd:'#1a1d20', slateDeep:'#101214', indOrange:'#ff5e14', copper:'#c98a5e' } } } };
   </script>
   <style>
-    html { scroll-behavior: smooth; }
     body { background-color:#1a1d20; color:#f8fafc; }
-    .page-bg { background-image:
-      radial-gradient(circle at 50% -10%, rgba(255,94,20,0.10), transparent 45%),
-      linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size:100% 100%,48px 48px,48px 48px; }
+    .page-bg { background-image:radial-gradient(circle at 50% -10%, rgba(255,94,20,0.10), transparent 45%),linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px); background-size:100% 100%,48px 48px,48px 48px; }
     .btn-ind { background:linear-gradient(135deg,#ff5e14,#c98a5e); color:#101214; box-shadow:0 0 24px rgba(255,94,20,0.35); transition:0.3s; }
     .btn-ind:hover { transform:translateY(-2px); box-shadow:0 0 34px rgba(255,94,20,0.55); }
     .nav-link:hover { color:#ff5e14; }
@@ -36,13 +28,10 @@
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
       <a href="index.html" class="flex items-center gap-3 min-w-0 group">
         <div class="flex h-11 w-14 shrink-0 items-center justify-center rounded-xl border border-indOrange/40 bg-slateDeep p-1.5 shadow-inner group-hover:border-indOrange/70 transition">
-          <img src="images/clm-logo.png" alt="CLM" class="h-full w-full object-contain"
-               onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\"color:#c98a5e;font-weight:900;font-size:14px;letter-spacing:1px\">CLM</span>';" />
+          <img src="clm-logo.jpg" alt="CLM" class="h-full w-full object-contain"
+            onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/clm-logo.jpg';}else{this.style.display='none';this.parentNode.innerHTML='<span style=&quot;color:#c98a5e;font-weight:900;font-size:14px;letter-spacing:1px&quot;>CLM</span>';}">
         </div>
-        <div class="truncate">
-          <div class="flex items-center gap-2"><span class="text-sm font-bold tracking-wide text-white sm:text-base">CLM INNOVATIONS</span></div>
-          <p class="truncate text-xs text-slate-400">Tech // Healthcare // Software</p>
-        </div>
+        <div class="truncate"><div class="text-sm font-bold tracking-wide text-white sm:text-base">CLM INNOVATIONS</div><p class="truncate text-xs text-slate-400">Tech // Healthcare // Software</p></div>
       </a>
       <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
         <a href="index.html" class="nav-link transition">Home</a>
@@ -65,40 +54,17 @@
 
     <section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="cred-card rounded-2xl p-6">
-          <div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Clinical Practice</div>
-          <h3 class="mt-1 text-lg font-bold text-white">Zomba Central Hospital</h3>
-          <p class="mt-1.5 text-sm text-slate-400">Practicing Radiographer supporting diagnostic imaging workflows, patient safety, and practical intranet solutions.</p>
-        </div>
-        <div class="cred-card rounded-2xl p-6">
-          <div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Licensure &amp; Foundation</div>
-          <h3 class="mt-1 text-lg font-bold text-white">Medical Council of Malawi &amp; MCHS</h3>
-          <p class="mt-1.5 text-sm text-slate-400">Registered practitioner holding MCHS Diploma credentials with ongoing CPD alignment.</p>
-        </div>
-        <div class="cred-card rounded-2xl p-6">
-          <div class="text-xs font-semibold uppercase tracking-wider text-indOrange">2024–2025 Specialization</div>
-          <h3 class="mt-1 text-lg font-bold text-white">Ernest Cook University · CT &amp; MRI</h3>
-          <p class="mt-1.5 text-sm text-slate-400">Focused training in Computed Tomography and Magnetic Resonance Imaging protocols and optimization.</p>
-        </div>
-        <div class="cred-card rounded-2xl p-6">
-          <div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Bedside Diagnostics</div>
-          <h3 class="mt-1 text-lg font-bold text-white">POCUS Certificate</h3>
-          <p class="mt-1.5 text-sm text-slate-400">Point-of-Care Ultrasound competency for rapid triage and clinical correlation.</p>
-        </div>
-        <div class="cred-card rounded-2xl p-6">
-          <div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Digital &amp; Global Skills</div>
-          <h3 class="mt-1 text-lg font-bold text-white">HP LIFE, ESCAP QGIS &amp; German A1</h3>
-          <p class="mt-1.5 text-sm text-slate-400">Certificates in HP LIFE and ESCAP QGIS spatial mapping, supplemented by German A1 study notes.</p>
-        </div>
+        <div class="cred-card rounded-2xl p-6"><div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Clinical Practice</div><h3 class="mt-1 text-lg font-bold text-white">Zomba Central Hospital</h3><p class="mt-1.5 text-sm text-slate-400">Practicing Radiographer supporting diagnostic imaging workflows, patient safety, and practical intranet solutions.</p></div>
+        <div class="cred-card rounded-2xl p-6"><div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Licensure &amp; Foundation</div><h3 class="mt-1 text-lg font-bold text-white">Medical Council of Malawi &amp; MCHS</h3><p class="mt-1.5 text-sm text-slate-400">Registered practitioner holding MCHS Diploma credentials with ongoing CPD alignment.</p></div>
+        <div class="cred-card rounded-2xl p-6"><div class="text-xs font-semibold uppercase tracking-wider text-indOrange">2024–2025 Specialization</div><h3 class="mt-1 text-lg font-bold text-white">Ernest Cook University · CT &amp; MRI</h3><p class="mt-1.5 text-sm text-slate-400">Focused training in Computed Tomography and Magnetic Resonance Imaging protocols and optimization.</p></div>
+        <div class="cred-card rounded-2xl p-6"><div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Bedside Diagnostics</div><h3 class="mt-1 text-lg font-bold text-white">POCUS Certificate</h3><p class="mt-1.5 text-sm text-slate-400">Point-of-Care Ultrasound competency for rapid triage and clinical correlation.</p></div>
+        <div class="cred-card rounded-2xl p-6"><div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Digital &amp; Global Skills</div><h3 class="mt-1 text-lg font-bold text-white">HP LIFE, ESCAP QGIS &amp; German A1</h3><p class="mt-1.5 text-sm text-slate-400">Certificates in HP LIFE and ESCAP QGIS spatial mapping, supplemented by German A1 study notes.</p></div>
       </div>
     </section>
   </main>
 
   <footer class="border-t border-white/5 bg-slateDeep py-8 text-center text-xs text-slate-400">
-    <div class="mx-auto max-w-7xl px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span>CLM Innovations · Luke Mpinganjira · Zomba, Malawi</span>
-      <span>Tech // Healthcare // Software</span>
-    </div>
+    <div class="mx-auto max-w-7xl px-4 flex flex-col sm:flex-row items-center justify-between gap-3"><span>CLM Innovations · Luke Mpinganjira · Zomba, Malawi</span><span>Tech // Healthcare // Software</span></div>
   </footer>
 </body>
 </html>
