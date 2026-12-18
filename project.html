@@ -2,55 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Downloads — CLM Tech and Innovations</title>
+<title>Downloads — CLM</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
 <header>
-  <div class="brand"><div class="logo-mark">CLM</div><strong>CLM TECH & INNOVATIONS</strong></div>
+  <div class="brand"><div class="logo-mark">CLM</div><strong>CLM INNOVATIONS</strong></div>
   <nav>
     <a href="index.html">Home</a>
     <a href="project.html" class="active">Downloads</a>
-    <a href="about.html">CV &amp; Credentials</a>
-    <a href="contact.html">Collaborate</a>
+    <a href="about.html">CV</a>
+    <a href="contact.html">Contact</a>
   </nav>
 </header>
-<main>
-  <p class="eyebrow">Releases &amp; Artifacts</p>
-  <h1>Downloadable Projects &amp; Innovations</h1>
-  <p class="lead">Download our open-source healthcare and utility apps. APK files will be available here once published.</p>
-  
-  <div class="grid" id="grid"></div>
-</main>
-<footer>CLM Tech and Innovations · Luke Mpinganjira · Zomba, Malawi — Offline-First Portfolio &amp; Download Hub</footer>
 
-<!-- Floating Background Illusions -->
-<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+<!-- Smaller Hero for Sub-pages -->
+<div class="hero" style="min-height: 50vh; align-items: flex-start;">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Releases & Artifacts</p>
+    <h1>Downloadable <span>Projects.</span></h1>
+    <p class="lead">Download our open-source healthcare and utility apps. APK files will be available here once published.</p>
+  </div>
+</div>
+
+<!-- Downloads Grid -->
+<section>
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer>CLM Innovations · Luke Mpinganjira · Zomba, Malawi</footer>
 
 <script>
-  // Simple list of your apps
-  const PROJECTS = [
-    'OpenPACS Intranet Suite',
-    'RadCalc Mobile',
-    'MedNotes Offline',
-    'Intranet MWL Bridge',
-    'DICOM Tag Inspector'
-  ];
-
-  // Render simple cards with just Name and Button
+  const PROJECTS = ['OpenPACS Intranet Suite', 'RadCalc Mobile', 'MedNotes Offline', 'Intranet MWL Bridge', 'DICOM Tag Inspector', 'SHA-256 Verifier CLI'];
   const grid = document.getElementById('grid');
   grid.innerHTML = PROJECTS.map(title => `
     <div class="card">
       <h3>${title}</h3>
-      <div class="actions">
-        <a class="btn primary" href="#download">Download APK</a>
-      </div>
+      <p style="margin-bottom: 20px;">Coming Soon</p>
+      <a class="btn btn-primary" href="#" style="width:100%; text-align:center;">Download APK</a>
     </div>
   `).join('');
-
-  // Scroll reveal animation
-  const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold: 0.1});
-  document.querySelectorAll('.card, h1, .lead').forEach(el => { el.classList.add('reveal'); obs.observe(el); });
 </script>
+
 </body>
 </html>
