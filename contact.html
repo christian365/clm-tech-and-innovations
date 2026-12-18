@@ -2,28 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Collaborate — CLM Tech and Innovations</title>
+<title>Contact — CLM Tech and Innovations</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header><div class="brand"><div class="logo-mark">CLM</div><strong>CLM TECH & INNOVATIONS</strong></div><nav><a href="index.html">Home</a><a href="project.html">Downloads</a><a href="about.html">CV &amp; Credentials</a><a href="contact.html" class="active">Collaborate</a></nav></header>
-<main>
-  <p class="eyebrow">Collaborate</p><h1>Work With CLM Tech and Innovations</h1><p class="lead">Open to radiology workflow pilots, offline-first Android collaborations, open-source intranet tooling, and technical feedback from Zomba, Malawi and abroad.</p>
+<header>
+  <div class="brand"><div class="logo-mark">CLM</div><strong>CLM INNOVATIONS</strong></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="project.html">Downloads</a>
+    <a href="about.html">CV</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+</header>
+
+<div class="hero hero-mini">
+  <div class="circuit-bg"></div>
+  <div class="circuit-line line-1"></div>
+  <div class="circuit-line line-2"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Collaborate</p>
+    <h1>Work With <span>CLM.</span></h1>
+    <p class="lead">Open to radiology workflow pilots, offline-first Android collaborations, open-source intranet tooling, and technical feedback from Zomba, Malawi and abroad.</p>
+  </div>
+</div>
+
+<section>
   <form id="inquiry">
     <label>Your Name<input type="text" id="name" required></label>
     <label>Email or Handle<input type="text" id="email" required></label>
     <label>Project or Collaboration Note<textarea id="note" required></textarea></label>
-    <p style="font-size:.78rem;color:var(--muted)">Stored locally in-session for offline readiness.</p>
+    <p class="note">Stored locally in-session for offline readiness.</p>
     <div class="ok" id="ok">✔ Inquiry saved locally. Thank you!</div>
-    <button class="btn primary" type="submit">Send Inquiry</button>
+    <button class="btn btn-primary" type="submit">Send Inquiry</button>
   </form>
-</main>
-<footer>CLM Tech and Innovations · Luke Mpinganjira · Zomba, Malawi — Offline-First Portfolio &amp; Download Hub</footer>
-<script>document.getElementById('inquiry').addEventListener('submit',e=>{e.preventDefault();const entry={name:name.value,email:email.value,note:note.value,ts:new Date().toISOString()};const all=JSON.parse(sessionStorage.getItem('clmInquiries')||'[]');all.push(entry);sessionStorage.setItem('clmInquiries',JSON.stringify(all));document.getElementById('ok').style.display='block';e.target.reset();});</script>
-<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+</section>
+
+<footer>CLM Tech and Innovations · Luke Mpinganjira · Zomba, Malawi</footer>
 <script>
-  const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold: 0.1});
-  document.querySelectorAll('section, .card, h1, .lead').forEach(el => { el.classList.add('reveal'); obs.observe(el); });
+document.getElementById('inquiry').addEventListener('submit', e => {
+  e.preventDefault();
+  const entry = { name: name.value, email: email.value, note: note.value, ts: new Date().toISOString() };
+  const all = JSON.parse(sessionStorage.getItem('clmInquiries') || '[]');
+  all.push(entry); sessionStorage.setItem('clmInquiries', JSON.stringify(all));
+  document.getElementById('ok').style.display = 'block';
+  e.target.reset();
+});
 </script>
 </body>
 </html>
