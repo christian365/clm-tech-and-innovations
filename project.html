@@ -2,11 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Downloads — CLM</title>
+<title>Downloads — CLM Tech and Innovations</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
 <header>
   <div class="brand"><div class="logo-mark">CLM</div><strong>CLM INNOVATIONS</strong></div>
   <nav>
@@ -17,34 +16,30 @@
   </nav>
 </header>
 
-<!-- Smaller Hero for Sub-pages -->
-<div class="hero" style="min-height: 50vh; align-items: flex-start;">
-  <div class="hero-glow"></div>
+<div class="hero hero-mini">
+  <div class="circuit-bg"></div>
+  <div class="circuit-line line-1"></div>
+  <div class="circuit-line line-2"></div>
   <div class="hero-content">
-    <p class="eyebrow">Releases & Artifacts</p>
-    <h1>Downloadable <span>Projects.</span></h1>
-    <p class="lead">Download our open-source healthcare and utility apps. APK files will be available here once published.</p>
+    <p class="eyebrow">Releases &amp; Artifacts</p>
+    <h1>Downloadable <span>Apps.</span></h1>
+    <p class="lead">Open-source healthcare and utility apps. APK files will be available here once published.</p>
   </div>
 </div>
 
-<!-- Downloads Grid -->
 <section>
   <div class="grid" id="grid"></div>
 </section>
 
-<footer>CLM Innovations · Luke Mpinganjira · Zomba, Malawi</footer>
+<footer>CLM Tech and Innovations · Luke Mpinganjira · Zomba, Malawi</footer>
 
 <script>
-  const PROJECTS = ['OpenPACS Intranet Suite', 'RadCalc Mobile', 'MedNotes Offline', 'Intranet MWL Bridge', 'DICOM Tag Inspector', 'SHA-256 Verifier CLI'];
-  const grid = document.getElementById('grid');
-  grid.innerHTML = PROJECTS.map(title => `
-    <div class="card">
-      <h3>${title}</h3>
-      <p style="margin-bottom: 20px;">Coming Soon</p>
-      <a class="btn btn-primary" href="#" style="width:100%; text-align:center;">Download APK</a>
-    </div>
-  `).join('');
+const PROJECTS = ['OpenPACS Intranet Suite','RadCalc Mobile','MedNotes Offline','Intranet MWL Bridge','DICOM Tag Inspector','SHA-256 Verifier CLI'];
+document.getElementById('grid').innerHTML = PROJECTS.map(t => `
+  <div class="card">
+    <h3>${t}</h3>
+    <a class="btn btn-primary" href="#download">Download APK</a>
+  </div>`).join('');
 </script>
-
 </body>
 </html>
