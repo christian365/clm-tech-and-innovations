@@ -20,5 +20,10 @@
 </main>
 <footer>CLM Tech and Innovations · Luke Mpinganjira · Zomba, Malawi — Offline-First Portfolio &amp; Download Hub</footer>
 <script>document.getElementById('inquiry').addEventListener('submit',e=>{e.preventDefault();const entry={name:name.value,email:email.value,note:note.value,ts:new Date().toISOString()};const all=JSON.parse(sessionStorage.getItem('clmInquiries')||'[]');all.push(entry);sessionStorage.setItem('clmInquiries',JSON.stringify(all));document.getElementById('ok').style.display='block';e.target.reset();});</script>
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+<script>
+  const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold: 0.1});
+  document.querySelectorAll('section, .card, h1, .lead').forEach(el => { el.classList.add('reveal'); obs.observe(el); });
+</script>
 </body>
 </html>
