@@ -1,1 +1,23 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Releases & Artifacts — CLM Tech and Innovations</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo-mark">CLM</div><strong>CLM TECH & INNOVATIONS</strong></div><nav><a href="index.html">Home</a><a href="project.html" class="active">Downloads</a><a href="about.html">CV &amp; Credentials</a><a href="services.html">Template Guide</a><a href="contact.html">Collaborate</a></nav></header>
+<main>
+  <p class="eyebrow">Releases &amp; Artifacts</p><h1>Downloadable Projects &amp; Innovations</h1><p class="lead">Filter by discipline, inspect changelogs, copy SHA-256 verification hashes, and generate local starter/manifest download packages.</p>
+  <div class="filters" id="filters"><button class="active" data-cat="all">All</button><button data-cat="healthcare">Healthcare &amp; Imaging</button><button data-cat="android">Android Apps</button><button data-cat="tools">Guides &amp; Tools</button></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>CLM Tech and Innovations · Luke Mpinganjira · Zomba, Malawi — Offline-First Portfolio &amp; Download Hub</footer>
+<script>
+const PROJECTS=[{id:'openpacs',title:'OpenPACS Intranet Suite',category:'healthcare',version:'v0.9.4-alpha',size:'18.4 MB',sha256:'9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08',downloadUrl:'./downloads/openpacs-suite.zip',changelog:['DICOM listener prototype','SQLite index','OCR header fallback']},{id:'radcalc',title:'RadCalc Mobile',category:'android',version:'v1.2.0',size:'4.2 MB',sha256:'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',downloadUrl:'./downloads/radcalc-mobile.apk',changelog:['Ad-free UI','Offline dose calculations','Dark mode']},{id:'mednotes',title:'MedNotes Offline',category:'android',version:'v2.0.1',size:'8.5 MB',sha256:'d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592',downloadUrl:'./downloads/mednotes-offline.apk',changelog:['CPD notes sync','Offline PDF viewer','Search indexing']},{id:'mwl-bridge',title:'Intranet MWL Bridge',category:'healthcare',version:'v0.5.0-beta',size:'12.1 MB',sha256:'c3ab8ff13720e8ad9047dd39466b3c8974e592c2fa383d4a3960714caef0c4f2',downloadUrl:'./downloads/mwl-bridge.zip',changelog:['HL7 parsing','Local network discovery','Auto-retry queue']},{id:'dicom-inspector',title:'DICOM Tag Inspector',category:'tools',version:'v1.0.0',size:'2.8 MB',sha256:'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3',downloadUrl:'./downloads/dicom-inspector.zip',changelog:['Drag-and-drop DICOM','Tag tree view','Export to JSON']},{id:'sha-verifier',title:'SHA-256 Verifier CLI',category:'tools',version:'v1.1.2',size:'1.1 MB',sha256:'b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c',downloadUrl:'./downloads/sha-verifier.zip',changelog:['Batch file verification','Color-coded output','Cross-platform binary']}];
+const CAT={healthcare:'Healthcare & Imaging',android:'Android Apps',tools:'Guides & Tools'};const grid=document.getElementById('grid');
+function render(cat){grid.innerHTML=PROJECTS.filter(p=>cat==='all'||p.category===cat).map(p=>`<div class="card"><h3>${p.title}</h3><div class="meta"><span>${CAT[p.category]}</span><span>${p.version}</span><span>${p.size}</span></div><div class="sha">SHA-256: ${p.sha256}</div><div class="actions"><a class="btn primary" href="project_detail.html?id=${p.id}">Details &amp; Changelog</a><button class="btn" onclick="navigator.clipboard.writeText('${p.sha256}');this.textContent='Copied!'">Copy SHA-256</button></div></div>`).join('');}
+render('all');document.getElementById('filters').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');render(e.target.dataset.cat);});
+</script>
+</body>
+</html>
