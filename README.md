@@ -8,7 +8,3 @@ Built by Luke Mpinganjira, a radiographer with specialized training in CT, MRI, 
 - **100% Offline-First:** No backend required. Runs entirely on static HTML, CSS, and JS.
 - **Verifiable Downloads:** Every release includes a SHA-256 checksum for integrity verification.
 - **Zero Dependencies:** No external CDNs or frameworks. Works perfectly in restricted hospital intranets.
-
-## 🚀 Deployment
-1. **GitHub Pages:** Go to Settings > Pages > Select `main` branch > Save.
-2. **Local Intranet:** Simply download the repo as a `.zip` and open `index.html` in any browser.
