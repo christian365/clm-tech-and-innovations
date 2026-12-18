@@ -19,5 +19,10 @@ const CAT={healthcare:'Healthcare & Imaging',android:'Android Apps',tools:'Guide
 function render(cat){grid.innerHTML=PROJECTS.filter(p=>cat==='all'||p.category===cat).map(p=>`<div class="card"><h3>${p.title}</h3><div class="meta"><span>${CAT[p.category]}</span><span>${p.version}</span><span>${p.size}</span></div><div class="sha">SHA-256: ${p.sha256}</div><div class="actions"><a class="btn primary" href="project_detail.html?id=${p.id}">Details &amp; Changelog</a><button class="btn" onclick="navigator.clipboard.writeText('${p.sha256}');this.textContent='Copied!'">Copy SHA-256</button></div></div>`).join('');}
 render('all');document.getElementById('filters').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');render(e.target.dataset.cat);});
 </script>
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+<script>
+  const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold: 0.1});
+  document.querySelectorAll('section, .card, h1, .lead').forEach(el => { el.classList.add('reveal'); obs.observe(el); });
+</script>
 </body>
 </html>
