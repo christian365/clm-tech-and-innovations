@@ -5,6 +5,34 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<!-- CLM Custom Overrides -->
+<style>
+  /* 1. Make the Banner a Full Background Image with Overlay */
+  #banner {
+    background: linear-gradient(rgba(11, 19, 43, 0.85), rgba(11, 19, 43, 0.95)), url('images/Luke.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed; /* This creates a cool parallax scrolling effect */
+    padding: 140px 0 100px 0;
+  }
+  
+  /* 2. Fix Faint Text - Make it Bright White */
+  #banner h2 { color: #ffffff !important; text-shadow: 0 2px 15px rgba(0,0,0,0.9); font-size: 2.8em; font-weight: 800; }
+  #banner p { color: #f0f0f0 !important; text-shadow: 0 1px 8px rgba(0,0,0,0.9); font-size: 1.3em; }
+  
+  /* 3. Make Buttons Pop (Cyan for your brand) */
+  #banner .button { background: #00f0ff !important; color: #000000 !important; font-weight: bold; border: none; box-shadow: 0 0 15px rgba(0,240,255,0.4); }
+  #banner .button.alt { background: transparent !important; color: #ffffff !important; border: 2px solid #00f0ff !important; }
+
+  /* 4. Fix General Page Text Contrast */
+  body { background-color: #0b132b !important; } /* Deep Navy instead of Grey */
+  .wrapper { background-color: #0b132b !important; }
+  h2, h3, h4 { color: #ffffff !important; }
+  p { color: #d0d5e0 !important; } /* Brighter grey for readability */
+  
+  /* 5. Hide the small profile picture box */
+  .box.feature .image { display: none !important; }
+</style>
 	</head>
 	<body class="homepage is-preload">
 		<div id="page-wrapper">
