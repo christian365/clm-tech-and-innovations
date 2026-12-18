@@ -3,117 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV & Credentials — CLM Tech and Innovations</title>
+  <title>CV &amp; Credentials — CLM Innovations</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }, colors: { navy: { 950: '#071124', 900: '#0c1b33', 800: '#122647', 700: '#1a3560' }, pulseCyan: '#00d4c8', cobalt: '#1b75ff' } } } };
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+        colors: { slateInd:'#1a1d20', slateDeep:'#101214', indOrange:'#ff5e14', copper:'#c98a5e' } } },
+    };
   </script>
   <style>
-    html { scroll-behavior: smooth; background-color: #071124; color: #f8fafc; }
-    .pulse-text { background: linear-gradient(90deg, #00d4c8 0%, #60a5fa 55%, #1b75ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .glass-card { background: rgba(12, 27, 51, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.14); }
-    .grid-bg { background-image: radial-gradient(circle at 20% 15%, rgba(0, 212, 200, 0.12), transparent 40%), radial-gradient(circle at 82% 20%, rgba(27, 117, 255, 0.14), transparent 42%), linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px; }
+    html { scroll-behavior: smooth; }
+    body { background-color:#1a1d20; color:#f8fafc; }
+    .page-bg { background-image:
+      radial-gradient(circle at 50% -10%, rgba(255,94,20,0.10), transparent 45%),
+      linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size:100% 100%,48px 48px,48px 48px; }
+    .btn-ind { background:linear-gradient(135deg,#ff5e14,#c98a5e); color:#101214; box-shadow:0 0 24px rgba(255,94,20,0.35); transition:0.3s; }
+    .btn-ind:hover { transform:translateY(-2px); box-shadow:0 0 34px rgba(255,94,20,0.55); }
+    .nav-link:hover { color:#ff5e14; }
+    .cred-card { background:rgba(16,18,20,0.7); border:1px solid rgba(255,255,255,0.06); backdrop-filter:blur(10px); transition:0.3s; }
+    .cred-card:hover { border-color:rgba(255,94,20,0.5); transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.5); }
   </style>
 </head>
-<body class="bg-navy-950 text-slate-100 antialiased selection:bg-pulseCyan/30 selection:text-white overflow-x-hidden">
+<body class="font-sans antialiased selection:bg-indOrange/30 selection:text-white overflow-x-hidden">
 
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-navy-950/85 backdrop-blur-lg">
+  <header class="sticky top-0 z-40 border-b border-white/5 bg-slateInd/85 backdrop-blur-lg">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
       <a href="index.html" class="flex items-center gap-3 min-w-0 group">
-        <div id="brandLogoContainer" class="relative flex h-11 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-700/80 bg-navy-900 p-1.5 shadow-inner group-hover:border-pulseCyan/60 transition">
-          <svg id="defaultClmLogo" viewBox="0 0 120 72" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs><linearGradient id="clmGrad" x1="8" y1="10" x2="112" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00d4c8"/><stop offset="55%" stop-color="#1b75ff"/><stop offset="100%" stop-color="#7dd3fc"/></linearGradient></defs>
-            <path d="M36 22C24 22 16 29 16 39C16 49 24 56 36 56C41 56 45 54.5 48 52" stroke="url(#clmGrad)" stroke-width="7.5" stroke-linecap="round"/>
-            <path d="M54 20V54H73" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M80 54V20L94 38L108 20V54" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M22 39H52L58 27L64 51L70 35L75 39H104" stroke="#00d4c8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="106" cy="39" r="3.4" fill="#00d4c8"/>
-          </svg>
-          <img id="customLogoImg" src="" alt="Custom CLM Logo" class="hidden h-full w-full rounded-lg object-contain" />
+        <div class="flex h-11 w-14 shrink-0 items-center justify-center rounded-xl border border-indOrange/40 bg-slateDeep p-1.5 shadow-inner group-hover:border-indOrange/70 transition">
+          <img src="images/clm-logo.png" alt="CLM" class="h-full w-full object-contain"
+               onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\"color:#c98a5e;font-weight:900;font-size:14px;letter-spacing:1px\">CLM</span>';" />
         </div>
         <div class="truncate">
-          <div class="flex items-center gap-2"><span class="text-sm font-bold tracking-wide text-white sm:text-base">CLM TECH AND INNOVATIONS</span></div>
-          <p class="truncate text-xs text-slate-400">Tech · Healthcare · Software</p>
+          <div class="flex items-center gap-2"><span class="text-sm font-bold tracking-wide text-white sm:text-base">CLM INNOVATIONS</span></div>
+          <p class="truncate text-xs text-slate-400">Tech // Healthcare // Software</p>
         </div>
       </a>
       <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
-        <a href="index.html" class="hover:text-pulseCyan transition">Home</a>
-        <a href="downloads.html" class="hover:text-pulseCyan transition">Downloads</a>
-        <a href="about.html" class="text-pulseCyan">CV & Credentials</a>
-        <a href="contact.html" class="hover:text-pulseCyan transition">Contact</a>
+        <a href="index.html" class="nav-link transition">Home</a>
+        <a href="downloads.html" class="nav-link transition">Downloads</a>
+        <a href="about.html" class="text-indOrange">CV &amp; Credentials</a>
+        <a href="contact.html" class="nav-link transition">Contact</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <label for="logoUploadInput" class="cursor-pointer rounded-lg border border-slate-700 bg-navy-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-pulseCyan/60 hover:text-white transition">Upload Logo</label>
-        <input id="logoUploadInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
-        <button id="resetLogoBtn" type="button" class="hidden rounded-lg border border-slate-700/80 px-2.5 py-2 text-xs text-slate-400 hover:text-white transition">Reset</button>
-      </div>
+      <a href="downloads.html" class="btn-ind rounded-lg px-4 py-2 text-xs font-semibold">Get the Apps</a>
     </div>
   </header>
 
-  <main class="grid-bg">
-    <section class="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8">
+  <main class="page-bg">
+    <section class="mx-auto max-w-7xl px-4 pt-16 pb-8 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest text-pulseCyan">Clinical & Technical Profile</p>
-        <h1 class="mt-2 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Credentials & <span class="pulse-text">CV Highlights</span></h1>
-        <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">Grounded in hospital radiology operations in Malawi, combining statutory registration, cross-sectional imaging training, geospatial/data literacy, and pragmatic software engineering.</p>
+        <p class="text-xs font-semibold uppercase tracking-widest text-indOrange">Clinical &amp; Technical Profile</p>
+        <h1 class="mt-2 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Credentials &amp; <span class="text-indOrange">CV Highlights</span></h1>
+        <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">Grounded in hospital radiology operations in Malawi — statutory registration, cross-sectional imaging training, geospatial/data literacy, and pragmatic software engineering.</p>
       </div>
     </section>
 
     <section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-      <div class="glass-card rounded-3xl p-6 sm:p-10">
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="rounded-2xl border border-slate-800 bg-navy-950/70 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-pulseCyan">Clinical Practice</div>
-            <h3 class="mt-1 text-lg font-bold text-white">Zomba Central Hospital</h3>
-            <p class="mt-1.5 text-sm text-slate-400">Practicing Radiographer supporting diagnostic imaging workflows, patient safety, and practical intranet solutions.</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-navy-950/70 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-pulseCyan">Licensure & Foundation</div>
-            <h3 class="mt-1 text-lg font-bold text-white">Medical Council of Malawi & MCHS</h3>
-            <p class="mt-1.5 text-sm text-slate-400">Registered practitioner holding MCHS Diploma credentials with ongoing CPD alignment.</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-navy-950/70 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-pulseCyan">2024–2025 Specialization</div>
-            <h3 class="mt-1 text-lg font-bold text-white">Ernest Cook University · CT & MRI</h3>
-            <p class="mt-1.5 text-sm text-slate-400">Focused training in Computed Tomography and Magnetic Resonance Imaging protocols and optimization.</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-navy-950/70 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-pulseCyan">Bedside Diagnostics</div>
-            <h3 class="mt-1 text-lg font-bold text-white">POCUS Certificate</h3>
-            <p class="mt-1.5 text-sm text-slate-400">Point-of-Care Ultrasound competency for rapid triage and clinical correlation.</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-navy-950/70 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-pulseCyan">Academic Progression</div>
-            <h3 class="mt-1 text-lg font-bold text-white">MUST Medical Imaging Admission</h3>
-            <p class="mt-1.5 text-sm text-slate-400">Admission recognition at Malawi University of Science and Technology in Medical Imaging.</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-navy-950/70 p-5">
-            <div class="text-xs font-semibold uppercase tracking-wider text-pulseCyan">Digital & Global Skills</div>
-            <h3 class="mt-1 text-lg font-bold text-white">HP LIFE, ESCAP QGIS & German A1</h3>
-            <p class="mt-1.5 text-sm text-slate-400">Certificates in HP LIFE and ESCAP QGIS spatial mapping, supplemented by German A1 study notes.</p>
-          </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="cred-card rounded-2xl p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Clinical Practice</div>
+          <h3 class="mt-1 text-lg font-bold text-white">Zomba Central Hospital</h3>
+          <p class="mt-1.5 text-sm text-slate-400">Practicing Radiographer supporting diagnostic imaging workflows, patient safety, and practical intranet solutions.</p>
+        </div>
+        <div class="cred-card rounded-2xl p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Licensure &amp; Foundation</div>
+          <h3 class="mt-1 text-lg font-bold text-white">Medical Council of Malawi &amp; MCHS</h3>
+          <p class="mt-1.5 text-sm text-slate-400">Registered practitioner holding MCHS Diploma credentials with ongoing CPD alignment.</p>
+        </div>
+        <div class="cred-card rounded-2xl p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider text-indOrange">2024–2025 Specialization</div>
+          <h3 class="mt-1 text-lg font-bold text-white">Ernest Cook University · CT &amp; MRI</h3>
+          <p class="mt-1.5 text-sm text-slate-400">Focused training in Computed Tomography and Magnetic Resonance Imaging protocols and optimization.</p>
+        </div>
+        <div class="cred-card rounded-2xl p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Bedside Diagnostics</div>
+          <h3 class="mt-1 text-lg font-bold text-white">POCUS Certificate</h3>
+          <p class="mt-1.5 text-sm text-slate-400">Point-of-Care Ultrasound competency for rapid triage and clinical correlation.</p>
+        </div>
+        <div class="cred-card rounded-2xl p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider text-indOrange">Digital &amp; Global Skills</div>
+          <h3 class="mt-1 text-lg font-bold text-white">HP LIFE, ESCAP QGIS &amp; German A1</h3>
+          <p class="mt-1.5 text-sm text-slate-400">Certificates in HP LIFE and ESCAP QGIS spatial mapping, supplemented by German A1 study notes.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800/80 bg-navy-950 py-8 text-center text-xs text-slate-400">
+  <footer class="border-t border-white/5 bg-slateDeep py-8 text-center text-xs text-slate-400">
     <div class="mx-auto max-w-7xl px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span>CLM Tech and Innovations · Luke Mpinganjira · Zomba, Malawi</span>
-      <span>Offline-First Portfolio & Download Hub</span>
+      <span>CLM Innovations · Luke Mpinganjira · Zomba, Malawi</span>
+      <span>Tech // Healthcare // Software</span>
     </div>
   </footer>
-
-  <script>
-    const logoInput = document.getElementById('logoUploadInput');
-    const customLogoImg = document.getElementById('customLogoImg');
-    const defaultLogo = document.getElementById('defaultClmLogo');
-    const resetLogoBtn = document.getElementById('resetLogoBtn');
-    logoInput.addEventListener('change', (e) => { const file = e.target.files && e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { customLogoImg.src = reader.result; customLogoImg.classList.remove('hidden'); defaultLogo.classList.add('hidden'); resetLogoBtn.classList.remove('hidden'); }; reader.readAsDataURL(file); });
-    resetLogoBtn.addEventListener('click', () => { customLogoImg.src = ''; customLogoImg.classList.add('hidden'); defaultLogo.classList.remove('hidden'); resetLogoBtn.classList.add('hidden'); logoInput.value = ''; });
-  </script>
 </body>
 </html>
