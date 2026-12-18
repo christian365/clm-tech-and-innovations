@@ -1,1 +1,25 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLM Tech and Innovations — Clinical Insight Meets Offline-First Software</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo-mark" id="logoMark">CLM</div><div><strong>CLM TECH & INNOVATIONS</strong><span class="badge">Offline-First</span><p class="tagline">Tech · Healthcare · Software</p></div></div>
+  <nav><a href="index.html" class="active">Home</a><a href="project.html">Downloads</a><a href="about.html">CV &amp; Credentials</a><a href="services.html">Template Guide</a><a href="contact.html">Collaborate</a></nav>
+  <div><label class="btn small">Upload Logo<input type="file" id="logoInput" accept="image/png,image/svg+xml,image/jpeg" hidden></label><button class="btn small" id="resetLogo">Reset</button></div>
+</header>
+<main>
+  <section><p class="eyebrow">Zomba Central Hospital · Medical Imaging &amp; Systems Hub</p><h1>Clinical insight meets offline-first software.</h1><p class="lead">Built by Luke Mpinganjira, a radiographer with specialized training in CT, MRI, and Point-of-Care Ultrasound (POCUS). This hub houses open-source intranet medical imaging concepts, ad-free Android utilities, CPD notes, and verifiable downloads engineered for real-world reliability.</p><div class="cta-row"><a class="btn primary" href="project.html">Explore Downloads</a><a class="btn" href="about.html">About Luke</a></div></section>
+  <section class="stats"><div class="stat"><b>6+</b><span>Core Builds &amp; Packs</span></div><div class="stat"><b>100%</b><span>Offline-Ready Focus</span></div><div class="stat"><b>CT · MRI</b><span>&amp; POCUS Trained</span></div><div class="stat"><b>SHA-256</b><span>Checksum Verified</span></div></section>
+  <section class="emblem"><canvas id="pulseCanvas" width="640" height="440"></canvas><div><p class="eyebrow">Brand Emblem Preview</p><h2>CLM Tech and Innovations</h2><p style="color:var(--muted);font-size:.85rem;margin-bottom:14px">Canvas Pulse Active</p><button class="btn small" id="togglePulse">Pause / Resume Pulse</button></div></section>
+</main>
+<footer>CLM Tech and Innovations · Luke Mpinganjira · Zomba, Malawi — Offline-First Portfolio &amp; Download Hub</footer>
+<script>
+const logoMark=document.getElementById('logoMark');const saved=localStorage.getItem('clmLogo');if(saved)logoMark.innerHTML='<img src="'+saved+'" alt="CLM Logo">';document.getElementById('logoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{logoMark.innerHTML='<img src="'+r.result+'" alt="CLM Logo">';localStorage.setItem('clmLogo',r.result);};r.readAsDataURL(f);});document.getElementById('resetLogo').addEventListener('click',()=>{localStorage.removeItem('clmLogo');logoMark.textContent='CLM';});
+const cv=document.getElementById('pulseCanvas'),ctx=cv.getContext('2d');let running=true,t=0;function draw(){if(running){ctx.fillStyle='#04101f';ctx.fillRect(0,0,cv.width,cv.height);for(let i=0;i<4;i++){const r=((t*2+i*60)%240);ctx.strokeStyle='rgba(0,212,200,'+(1-r/240)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cv.width/2,cv.height/2,r,0,Math.PI*2);ctx.stroke();}ctx.fillStyle='#00d4c8';ctx.beginPath();ctx.arc(cv.width/2,cv.height/2,26,0,Math.PI*2);ctx.fill();ctx.fillStyle='#04101f';ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('CLM',cv.width/2,cv.height/2);t++;}requestAnimationFrame(draw);}draw();document.getElementById('togglePulse').addEventListener('click',()=>running=!running);
+</script>
+</body>
+</html>
