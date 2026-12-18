@@ -20,5 +20,10 @@
   </div>
 </main>
 <footer>CLM Tech and Innovations · Luke Mpinganjira · Zomba, Malawi — Offline Portfolio &amp; Download Hub</footer>
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+<script>
+  const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold: 0.1});
+  document.querySelectorAll('section, .card, h1, .lead').forEach(el => { el.classList.add('reveal'); obs.observe(el); });
+</script>
 </body>
 </html>
