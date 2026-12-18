@@ -21,5 +21,27 @@
 const logoMark=document.getElementById('logoMark');const saved=localStorage.getItem('clmLogo');if(saved)logoMark.innerHTML='<img src="'+saved+'" alt="CLM Logo">';document.getElementById('logoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{logoMark.innerHTML='<img src="'+r.result+'" alt="CLM Logo">';localStorage.setItem('clmLogo',r.result);};r.readAsDataURL(f);});document.getElementById('resetLogo').addEventListener('click',()=>{localStorage.removeItem('clmLogo');logoMark.textContent='CLM';});
 const cv=document.getElementById('pulseCanvas'),ctx=cv.getContext('2d');let running=true,t=0;function draw(){if(running){ctx.fillStyle='#04101f';ctx.fillRect(0,0,cv.width,cv.height);for(let i=0;i<4;i++){const r=((t*2+i*60)%240);ctx.strokeStyle='rgba(0,212,200,'+(1-r/240)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cv.width/2,cv.height/2,r,0,Math.PI*2);ctx.stroke();}ctx.fillStyle='#00d4c8';ctx.beginPath();ctx.arc(cv.width/2,cv.height/2,26,0,Math.PI*2);ctx.fill();ctx.fillStyle='#04101f';ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('CLM',cv.width/2,cv.height/2);t++;}requestAnimationFrame(draw);}draw();document.getElementById('togglePulse').addEventListener('click',()=>running=!running);
 </script>
+  <!-- Floating Background Illusions -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Scroll Reveal Script -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  document.querySelectorAll('section, .card, .stat, h1, .lead').forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+</script>
 </body>
 </html>
