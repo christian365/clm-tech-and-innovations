@@ -19,5 +19,10 @@ const RELEASE={id:'openpacs',title:'OpenPACS Intranet Suite',version:'v0.9.4-alp
 document.getElementById('copyHash').addEventListener('click',e=>{navigator.clipboard.writeText(RELEASE.sha256);e.target.textContent='Copied!';});
 document.getElementById('manifest').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(RELEASE,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=RELEASE.id+'-manifest.json';a.click();URL.revokeObjectURL(a.href);});
 </script>
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+<script>
+  const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold: 0.1});
+  document.querySelectorAll('section, .card, h1, .lead').forEach(el => { el.classList.add('reveal'); obs.observe(el); });
+</script>
 </body>
 </html>
